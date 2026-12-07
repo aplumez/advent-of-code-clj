@@ -7,18 +7,16 @@
                (string/split #"")
                (drop-last)))
 
-(def ^:private seq-order ["r" "o" "y" "g" "b" "v"])
+(def ^:private order ["r" "o" "y" "g" "b" "v"])
 
 (defn- compute-steps
-  [seq-order current next]
-  (let [current-idx (.indexOf seq-order current)
-        seq-order (->> (repeat seq-order)
-                       flatten
-                       (drop (inc current-idx))
-                       (take 6)
-                       (vec))
-        next-idx (inc (.indexOf seq-order next))]
-    next-idx))
+  [order current next]
+  (let [current-idx (.indexOf order current)
+        next-idx (.indexOf order next)
+        nb-steps (if (> next-idx current-idx)
+                   (- next-idx current-idx)
+                   (- 6 (- current-idx next-idx)))]
+    nb-steps))
 
 (defn- compute-total
   [input seq-order]
@@ -30,10 +28,11 @@
 
 (def solution1
   (-> input
-      (compute-total seq-order)
+      (compute-total order)
       first))
 
-(defn- ordered-input [m order]
+(defn- ordered-input
+  [m order]
   (->> order
        (filter #(contains? m %))
        (map (fn [k]
@@ -44,5 +43,5 @@
       frequencies
       (ordered-input (reverse ["o" "y" "g" "b" "v" "r"]))
       flatten
-      (compute-total seq-order)
+      (compute-total order)
       first))
