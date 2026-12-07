@@ -12,14 +12,18 @@
        frequencies
        (sort-by val)))
 
+(defn- multiply-first-three-keys
+  [coll]
+  (->> coll
+       (take 3)
+       keys
+       (reduce *)))
+
 (def solution1
   (->> sorted-frequencies
-       (take-last 3)
-       (map key)
-       (reduce *)))
+       reverse
+       multiply-first-three-keys))
 
 (def solution2
   (->> sorted-frequencies
-       (take 3)
-       (map key)
-       (reduce *)))
+       multiply-first-three-keys))
