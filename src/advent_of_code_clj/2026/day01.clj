@@ -4,21 +4,22 @@
    [clojure.string :as string]))
 
 (def input (->> (puzzle 2026 1)
-                (string/split-lines)))
+                (string/split-lines)
+                (mapv parse-long)))
 
-(def solution1
+(def ^:private sorted-frequencies
   (->> input
        frequencies
-       (sort-by val)
-       reverse
-       (take 3)
-       (map (comp parse-long key))
+       (sort-by val)))
+
+(def solution1
+  (->> sorted-frequencies
+       (take-last 3)
+       (map key)
        (reduce *)))
 
 (def solution2
-  (->> input
-       frequencies
-       (sort-by val)
+  (->> sorted-frequencies
        (take 3)
-       (map (comp parse-long key))
+       (map key)
        (reduce *)))
